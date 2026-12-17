@@ -10,25 +10,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+  const jackpot = "https://tek.aevl.us/";
   const domains = [
+    jackpot,
     "https://aevlminds.uk",
-    "https://aetek.us",
     "https://tekaevl.rocks",
     "https://io.aevl.us",
     "https://io.ahnyx.io",
     "https://pagans-online.com",
-    "https://darkspot.org",
-    "https://tek.aevl.us"
+    "https://darkspot.org"
   ];
 
   document.addEventListener("DOMContentLoaded", () => {
     const reels = document.getElementById("reels");
     const msg = document.getElementById("slotMsg");
-    const icons = ["🍒", "🍋", "🔔", "💎", "🐧", "7️⃣"];
+    const icons = ["🍒", "🍋", "🔔", "💎", "🐧", "7️⃣", "💰"];
     const pick = list => list[Math.floor(Math.random() * list.length)];
 
-    const others = domains.filter(d => new URL(d).hostname !== location.hostname);
-    const winner = pick(others);
+    // Don't send losers back to the site they're already on
+    const choices = domains.filter(d => d === jackpot || new URL(d).hostname !== location.hostname);
+    const winner = pick(choices);
+    const isJackpot = winner === jackpot;
 
     const spin = setInterval(() => {
       reels.textContent = [pick(icons), pick(icons), pick(icons)].join(" ");
@@ -36,8 +38,18 @@
 
     setTimeout(() => {
       clearInterval(spin);
-      reels.textContent = "7️⃣ 7️⃣ 7️⃣";
-      msg.textContent = "JACKPOT! You won a free trip to " + new URL(winner).hostname + " 🎉";
+      const host = new URL(winner).hostname;
+
+      if (isJackpot) {
+        const prize = pick(["7️⃣", "💰"]);
+        reels.textContent = [prize, prize, prize].join(" ");
+        msg.textContent = "JACKPOT! You found " + host + " 🎉";
+      } else {
+        const pool = [...icons];
+        const losing = [0, 1, 2].map(() => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+        reels.textContent = losing.join(" ");
+        msg.textContent = "No win! Consolation prize: " + host + " 🤷";
+      }
     }, 2500);
 
     setTimeout(() => location.replace(winner), 4500);
