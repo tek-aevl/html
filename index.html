@@ -21,16 +21,10 @@
     "https://tek.aevl.us"
   ];
 
-  window.addEventListener("load", () => {
+  setTimeout(() => {
     const others = domains.filter(d => new URL(d).hostname !== location.hostname);
-    const timer = setTimeout(() => {
-      location.replace(others[Math.floor(Math.random() * others.length)]);
-    }, 15000);
-
-    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(type =>
-      addEventListener(type, () => clearTimeout(timer), { once: true })
-    );
-  });
+    location.replace(others[Math.floor(Math.random() * others.length)]);
+  }, 3333);
 </script>
 <meta http-equiv="refresh" content="60;url=javascript:redirectRandomDomain()">
     <!-- Optional: Add a message for users with JavaScript disabled -->
