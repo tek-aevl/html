@@ -7,31 +7,31 @@
     <link rel="apple-touch-icon" href="https://tek.aevl.us/logo.jpg" />
     <link rel="stylesheet" type="text/css" href="https://tek.aevl.us/style.css">
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script>
-        function getRandomDomain(domains) {
-            var randomIndex = Math.floor(Math.random() * domains.length);
-            return domains[randomIndex];
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  const domains = [
+    "https://aevlminds.uk",
+    "https://aetek.us",
+    "https://tekaevl.rocks",
+    "https://io.aevl.us",
+    "https://io.ahnyx.io",
+    "https://pagans-online.com",
+    "https://darkspot.org",
+    "https://tek.aevl.us"
+  ];
 
-        window.onload = function() {
-            var domains = [
-                "https://aevlminds.uk",
-                "https://aetek.us",
-                "https://tekaevl.rocks",
-                "https://io.aevl.us",
-                "https://io.ahnyx.io",
-                "https://pagans-online.com",
-                "https://darkspot.org",
-                "https://tek.aevl.us"
-                // Add more domains as needed
-            ];
+  window.addEventListener("load", () => {
+    const others = domains.filter(d => new URL(d).hostname !== location.hostname);
+    const timer = setTimeout(() => {
+      location.replace(others[Math.floor(Math.random() * others.length)]);
+    }, 15000);
 
-            setTimeout(function() {
-                var randomDomain = getRandomDomain(domains);
-                window.location.href = randomDomain;
-}, 3333); // Delay of ~3.3 seconds (3333 milliseconds)        
-    };
-    </script>
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(type =>
+      addEventListener(type, () => clearTimeout(timer), { once: true })
+    );
+  });
+</script>
 <meta http-equiv="refresh" content="60;url=javascript:redirectRandomDomain()">
     <!-- Optional: Add a message for users with JavaScript disabled -->
     <noscript>
