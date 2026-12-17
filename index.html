@@ -21,10 +21,27 @@
     "https://tek.aevl.us"
   ];
 
-  setTimeout(() => {
+  document.addEventListener("DOMContentLoaded", () => {
+    const reels = document.getElementById("reels");
+    const msg = document.getElementById("slotMsg");
+    const icons = ["🍒", "🍋", "🔔", "💎", "🐧", "7️⃣"];
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+
     const others = domains.filter(d => new URL(d).hostname !== location.hostname);
-    location.replace(others[Math.floor(Math.random() * others.length)]);
-  }, 3333);
+    const winner = pick(others);
+
+    const spin = setInterval(() => {
+      reels.textContent = [pick(icons), pick(icons), pick(icons)].join(" ");
+    }, 100);
+
+    setTimeout(() => {
+      clearInterval(spin);
+      reels.textContent = "7️⃣ 7️⃣ 7️⃣";
+      msg.textContent = "JACKPOT! You won a free trip to " + new URL(winner).hostname + " 🎉";
+    }, 2500);
+
+    setTimeout(() => location.replace(winner), 4500);
+  });
 </script>
 <meta http-equiv="refresh" content="60;url=javascript:redirectRandomDomain()">
     <!-- Optional: Add a message for users with JavaScript disabled -->
@@ -40,6 +57,12 @@
         <h2>Hello!</h2>
         <p>This space is currently dormant, awaiting its true potential. Have a vision for it? Track down <b>#Tek_aEvl</b> ;-P<br>
         <em>Let luck be on your side.</em></p>
+ <div style="text-align:center;">
+  <p>🎰 <b>Free Slot Machine!</b> No coins, no refunds, no way to lose.</p>
+  <div id="reels" style="font-size:3rem;">🍒 🍋 🔔</div>
+  <p id="slotMsg">Spinning... the house (me) always wins.</p>
+  <button onclick="location.reload()">Pull the lever again 🕹️</button>
+</div>
     </div>
 
     <!-- Reverted to relative URL per your security setup -->
