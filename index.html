@@ -51,8 +51,9 @@
         msg.textContent = "No win! Consolation prize: " + host + " 🤷";
       }
     }, 2500);
-
-    setTimeout(() => location.replace(winner), 4500);
+      
+    setTimeout(() => location.replace(winner), isJackpot ? 5500 : 3000);
+      
   });
 </script>
 <meta http-equiv="refresh" content="60;url=javascript:redirectRandomDomain()">
